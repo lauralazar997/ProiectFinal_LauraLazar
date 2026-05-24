@@ -26,8 +26,8 @@ public class BaseTest {
         driver = new ChromeDriver(options);
 
         driver.manage().window().maximize();
-
-        driver.get(ConfigReader.BASE_URL);
+        System.out.println(ConfigReader.getProperty("base.url"));
+        driver.get(ConfigReader.getProperty("base.url"));
     }
 
     @AfterMethod

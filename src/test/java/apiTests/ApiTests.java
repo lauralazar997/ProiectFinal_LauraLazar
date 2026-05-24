@@ -1,7 +1,10 @@
 package apiTests;
 
+import config.TestConfig;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.annotations.Test;
-import utilities.ConfigReader;
 import io.restassured.http.ContentType;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.notNullValue;
@@ -18,10 +21,12 @@ public class ApiTests {
     //Verifica daca status code este 200
 
     @Test
+    @Feature("ReqRes API")
+    @Severity(SeverityLevel.CRITICAL)
     public void statusCodeTest() {
         given()
                 .when()
-                .get(ConfigReader.REQRES_DOMAIN)
+                .get(TestConfig.REQRES_DOMAIN)
                 .then()
                 .statusCode(200);
     }
@@ -36,10 +41,12 @@ public class ApiTests {
     //In body, "Status" este "healthy"
 
     @Test
+    @Feature("ReqRes API")
+    @Severity(SeverityLevel.CRITICAL)
     public void healthCheckTest() {
         given()
                 .when()
-                .get(ConfigReader.REQRES_DOMAIN + ConfigReader.HEALTH_ENDPOINT)
+                .get(TestConfig.REQRES_DOMAIN + TestConfig.HEALTH_ENDPOINT)
                 .then()
                 .statusCode(200)
                 .body("status", equalTo("healthy"));
@@ -63,6 +70,8 @@ public class ApiTests {
     //Body-ul contine name = Laura, job = QA Analyst
     //id nu este null
     @Test
+    @Feature("ReqRes API")
+    @Severity(SeverityLevel.CRITICAL)
     public void createUserTest() {
 
         String requestBody = """
@@ -73,13 +82,13 @@ public class ApiTests {
             """;
 
         given()
-                .baseUri(ConfigReader.REQRES_DOMAIN)
-                .header("x-api-key", ConfigReader.API_KEY)
+                .baseUri(TestConfig.REQRES_DOMAIN)
+                .header("x-api-key", TestConfig.API_KEY)
                 .contentType(ContentType.JSON)
                 .body(requestBody)
 
                 .when()
-                .post(ConfigReader.USERS_ENDPOINT)
+                .post(TestConfig.USERS_ENDPOINT)
 
                 .then()
                 .log().all()                       //afișeaza in consola raspunsul complet
@@ -100,14 +109,16 @@ public class ApiTests {
     //Status code este 204 - userul a fost sters cu succes
 
     @Test
+    @Feature("ReqRes API")
+    @Severity(SeverityLevel.CRITICAL)
     public void deleteUserTest() {
 
         given()
-                .baseUri(ConfigReader.REQRES_DOMAIN)
-                .header("x-api-key", ConfigReader.API_KEY)
+                .baseUri(TestConfig.REQRES_DOMAIN)
+                .header("x-api-key", TestConfig.API_KEY)
 
                 .when()
-                .delete(ConfigReader.USERS_ENDPOINT + "/2")
+                .delete(TestConfig.USERS_ENDPOINT + "/2")
 
                 .then()
                 .statusCode(204);
@@ -129,21 +140,23 @@ public class ApiTests {
     //Status code este 200 - login successful
     //"token" din body nu este null
     @Test
+    @Feature("ReqRes API")
+    @Severity(SeverityLevel.CRITICAL)
     public void loginTest() {
 
         String requestBody = "{\n" +
-                "\"email\": \"" + ConfigReader.TEST_EMAIL + "\",\n" +
-                "\"password\": \"" + ConfigReader.TEST_PASSWORD + "\"\n" +
+                "\"email\": \"" + TestConfig.TEST_EMAIL + "\",\n" +
+                "\"password\": \"" + TestConfig.TEST_PASSWORD + "\"\n" +
                 "}";
 
         given()
-                .baseUri(ConfigReader.REQRES_DOMAIN)
-                .header("x-api-key", ConfigReader.API_KEY)
+                .baseUri(TestConfig.REQRES_DOMAIN)
+                .header("x-api-key", TestConfig.API_KEY)
                 .contentType(ContentType.JSON)
                 .body(requestBody)
 
                 .when()
-                .post(ConfigReader.LOGIN_ENDPOINT)
+                .post(TestConfig.LOGIN_ENDPOINT)
 
                 .then()
                 .statusCode(200)

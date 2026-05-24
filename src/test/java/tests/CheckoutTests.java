@@ -1,6 +1,9 @@
 package tests;
 
 import base.BaseTest;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.CartPage;
@@ -28,6 +31,8 @@ public class CheckoutTests extends BaseTest {
     //Step 9 - Selecteaza butonul Finish
     //Step 10 - Verifica daca s-a afisat mesajul "Thank you for your order!" si checkout s-a realizat cu succes
     @Test
+    @Feature("Checkout")
+    @Severity(SeverityLevel.CRITICAL)
     public void completeCheckoutTest() {
 
         loginPage = new LoginPage(driver);
@@ -35,7 +40,7 @@ public class CheckoutTests extends BaseTest {
         cartPage = new CartPage(driver);
         checkoutPage = new CheckoutPage(driver);
 
-        loginPage.login(ConfigReader.USERNAME, ConfigReader.PASSWORD);
+        loginPage.login(ConfigReader.getProperty("username"), ConfigReader.getProperty("password"));
 
         inventoryPage.addBackpackToCart();
         inventoryPage.openCart();

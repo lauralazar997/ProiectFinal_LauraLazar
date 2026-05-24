@@ -1,6 +1,9 @@
 package tests;
 
 import base.BaseTest;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.InventoryPage;
@@ -22,12 +25,14 @@ public class LogoutTests extends BaseTest {
     //Step 6 - Apasa pe butonul de Logout
     //Step 7 - Verifica daca logout s-a efectuat cu succes si URL-ul NU mai contine "inventory"
     @Test
+    @Feature("Logout")
+    @Severity(SeverityLevel.NORMAL)
     public void logoutTest() {
 
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
 
-        loginPage.login(ConfigReader.USERNAME, ConfigReader.PASSWORD);
+        loginPage.login(ConfigReader.getProperty("username"), ConfigReader.getProperty("password"));
 
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory"));
 

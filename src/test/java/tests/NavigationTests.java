@@ -1,6 +1,9 @@
 package tests;
 
 import base.BaseTest;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.InventoryPage;
@@ -25,12 +28,15 @@ public class NavigationTests extends BaseTest {
     //Step 8 - Navigheaza inapoi, selectand butonul Back
     //Step 9 - Verifica daca URL-ul contine din nou "inventory" si s-a revenit pe pagina de produse
     @Test
+    @Feature("Navigation")
+    @Severity(SeverityLevel.MINOR)
     public void navigationTests() {
 
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
 
-        loginPage.login(ConfigReader.USERNAME, ConfigReader.PASSWORD);
+        loginPage.login(ConfigReader.getProperty("username"), ConfigReader.getProperty("password"));
+
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory"));
 
         inventoryPage.openMenu();

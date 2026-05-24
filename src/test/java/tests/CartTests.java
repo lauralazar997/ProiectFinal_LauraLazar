@@ -1,6 +1,9 @@
 package tests;
 
 import base.BaseTest;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.InventoryPage;
@@ -18,12 +21,14 @@ public class CartTests extends BaseTest {
     //Step 4 - Verifica daca produsul a fost adaugat in cos si eticheta apare pe cosul de cumparaturi
 
     @Test
+    @Feature("Cart")
+    @Severity(SeverityLevel.NORMAL)
     public void addProductToCartTest() {
 
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
 
-        loginPage.login(ConfigReader.USERNAME, ConfigReader.PASSWORD);
+        loginPage.login(ConfigReader.getProperty("username"), ConfigReader.getProperty("password"));
 
         inventoryPage.addBackpackToCart();
 
@@ -39,12 +44,14 @@ public class CartTests extends BaseTest {
     //Step 6 - Selecteaza butonul Remove
     //Step 7 - Verifica daca produsul a fost sters si eticheta nu mai este afisata
     @Test
+    @Feature("Cart")
+    @Severity(SeverityLevel.NORMAL)
     public void removeProductFromCartTest() {
 
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
 
-        loginPage.login(ConfigReader.USERNAME, ConfigReader.PASSWORD);
+        loginPage.login(ConfigReader.getProperty("username"), ConfigReader.getProperty("password"));
 
         inventoryPage.addBackpackToCart();
         Assert.assertEquals(inventoryPage.getCartBadgeText(), "1");
