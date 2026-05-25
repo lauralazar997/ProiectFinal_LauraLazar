@@ -1,19 +1,7 @@
 # Descrierea proiectului final
 
-Acest proiect reprezintă un framework de automatizare pentru testare **UI** și **API**, dezvoltat în **Java** folosind:
+Acest proiect reprezintă un framework de automatizare pentru testare **UI** și **API**, dezvoltat în **Java** 
 
-* Selenium WebDriver
-* REST Assured
-* TestNG
-* Maven
-
-Framework-ul utilizează:
-
-* **Page Object Model (POM)** pentru organizarea testelor UI
-* clase utilitare reutilizabile pentru configurare și managementul WebDriver-ului
-* o clasă dedicată pentru gestionarea wait-urilor
-
----
 
 # Tehnologii și tool-uri utilizate
 
@@ -23,6 +11,17 @@ Framework-ul utilizează:
 * Maven
 * REST Assured (pentru testare API)
 * Allure Reports
+
+* 
+Framework-ul utilizează:
+
+* **Page Object Model (POM)** pentru organizarea testelor UI
+* clase utilitare reutilizabile pentru configurare și managementul WebDriver-ului
+* o clasă dedicată pentru gestionarea wait-urilor
+
+---
+
+
 
 ---
 
