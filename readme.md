@@ -12,8 +12,8 @@ Acest proiect reprezintă un framework de automatizare pentru testare **UI** și
 * REST Assured (pentru testare API)
 * Allure Reports
 
-* 
-Framework-ul utilizează:
+  
+# Framework-ul utilizează:
 
 * **Page Object Model (POM)** pentru organizarea testelor UI
 * clase utilitare reutilizabile pentru configurare și managementul WebDriver-ului
