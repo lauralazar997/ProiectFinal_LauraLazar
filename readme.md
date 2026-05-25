@@ -1,157 +1,291 @@
-Descrierea proiectului final
+# Descrierea proiectului final
 
-Acest proiect reprezinta un framework de automatizare pentru testare UI si API, dezvoltat in Java folosind Selenium WebDriver, Rest Assured, TestNG și Maven.
+Acest proiect reprezintă un framework de automatizare pentru testare **UI** și **API**, dezvoltat în **Java** folosind:
 
-Framework-ul utilizeaza Page Object Model (POM) pentru organizarea testelor UI, clase utilitare reutilizabile pentru configurare, WebDriver si o clasa pentru a defini wait-uri.
+* Selenium WebDriver
+* REST Assured
+* TestNG
+* Maven
 
-Proiectul este construit folosind urmatoarele tehnologii/tool-uri:
-• Java
-• Selenium WebDriver
-• TestNG
-• Maven
-• REST Assured (for API testing)
-• Allure Reports
+Framework-ul utilizează:
 
+* **Page Object Model (POM)** pentru organizarea testelor UI
+* clase utilitare reutilizabile pentru configurare și managementul WebDriver-ului
+* o clasă dedicată pentru gestionarea wait-urilor
 
-Structura proiectului
-Folderul src/main/java contine pachetele:
--	pages – BasePage, LoginPage, InventoryPage, CheckoutPage, NavigationPage
--	utilities – DriverFactory, ConfigReader si WaitUtils
--	resources – config.properties si allure.properties
+---
 
-Folderul src/test/java contine pachetele:
--	config – TestConfig
--	base – BaseTest
--	tests – LoginTests, LogoutTests, CartTests, CheckoutTests, NavigationTests
--	apiTests - ApiTests
+# Tehnologii și tool-uri utilizate
 
+* Java
+* Selenium WebDriver
+* TestNG
+* Maven
+* REST Assured (pentru testare API)
+* Allure Reports
 
+---
 
-Configurarea proiectului
+# Structura proiectului
 
-Date precum url-ul de baza, username-ul si parola pentru testele de UI sunt stocate in config.properties.
-ConfigReader citeste si este folosit prin ConfigReader.getProperties("") in teste.
-In TestConfig sunt stocate datele necesare pentru testele de API - URL-ul, endpoint-urile si credentialele necesare.
-Pentru rapoartele Allure, s-a folosit allure.properties
+## `src/main/java`
 
+Conține următoarele pachete:
 
+### `pages`
 
-DriverFactory
-Framework-ul utilizeaza o clasa centralizata DriverFactory pentru:
-•	Initializarea WebDriver-ului 
-•	Configurarea browserului 
-•	Maximizarea ferestrei 
-•	Inchiderea browserului 
+* `BasePage`
+* `LoginPage`
+* `InventoryPage`
+* `CheckoutPage`
+* `NavigationPage`
 
-Browser configurat:
-•	Google Chrome 
+### `utilities`
 
-Optiuni implementate:
-•	Dezactivare pop-up pentru salvarea parolelor 
-•	Dezactivare notificari browser 
+* `DriverFactory`
+* `ConfigReader`
+* `WaitUtils`
 
+### `resources`
 
+* `config.properties`
+* `allure.properties`
 
-Testele de UI au fost realizate pe platforma SauceDemo:
-https://www.saucedemo.com/
+---
 
-În cadrul acestora au fost automatizate scenarii precum:
-•	login - autentificare utilizator - atat valid cat si invalid
-•	logout 
-•	navigare intre pagini cu verificarea URL-ului curent - inventory - about - back
-•	adaugare si stergere produse in cos
-•	procesul de checkout pentru un produs
+## `src/test/java`
 
+Conține următoarele pachete:
 
-Testele de API au fost implementate folosind platforma ReqRes:
-https://reqres.in/
+### `config`
 
-Acestea includ validarea pentru:
-•	coduri de status HTTP 
-•	raspunsuri JSON 
-•	crearea unui user
-•	endpoint-ul de login 
-•	existenta campurilor/verificarea continutului unor campuri in raspuns
+* `TestConfig`
 
-Endpoint-uri testate: Health endpoint, create user, login endpoint.
+### `base`
 
+* `BaseTest`
 
+### `tests`
 
+* `LoginTests`
+* `LogoutTests`
+* `CartTests`
+* `CheckoutTests`
+* `NavigationTests`
 
-Rularea testelor
+### `apiTests`
 
-Testele sunt gestionate cu Maven si pot fi rulate direct din IntelliJ IDEA sau din terminal prin comanda "mvn test".
+* `ApiTests`
 
-Rulare din IntelliJ IDEA
+---
+
+# Configurarea proiectului
+
+Date precum URL-ul de bază, username-ul și parola pentru testele UI sunt stocate în fișierul `config.properties`.
+
+Clasa `ConfigReader` citește aceste valori și este utilizată în teste prin:
+
+```java
+ConfigReader.getProperties("")
+```
+
+În `TestConfig` sunt stocate informațiile necesare pentru testele API:
+
+* URL-ul aplicației
+* endpoint-urile
+* credentialele necesare
+
+Pentru generarea rapoartelor Allure este utilizat fișierul:
+
+```properties
+allure.properties
+```
+
+---
+
+# DriverFactory
+
+Framework-ul utilizează o clasă centralizată `DriverFactory` pentru:
+
+* inițializarea WebDriver-ului
+* configurarea browserului
+* maximizarea ferestrei
+* închiderea browserului
+
+## Browser configurat
+
+* Google Chrome
+
+## Opțiuni implementate
+
+* dezactivarea pop-up-urilor pentru salvarea parolelor
+* dezactivarea notificărilor browserului
+
+---
+
+# Testare UI
+
+Testele UI au fost realizate pe platforma:
+
+[https://www.saucedemo.com/](https://www.saucedemo.com/)
+
+## Scenarii automatizate
+
+* autentificare utilizator:
+
+  * login valid
+  * login invalid
+* logout
+* navigare între pagini cu verificarea URL-ului curent:
+
+  * inventory
+  * about
+  * back
+* adăugare și ștergere produse din coș
+* procesul de checkout pentru un produs
+
+---
+
+# Testare API
+
+Testele API au fost implementate folosind platforma:
+
+[https://reqres.in/](https://reqres.in/)
+
+## Validări implementate
+
+* coduri de status HTTP
+* răspunsuri JSON
+* crearea unui user
+* endpoint-ul de login
+* verificarea existenței și conținutului anumitor câmpuri din răspuns
+
+## Endpoint-uri testate
+
+* Health endpoint
+* Create User endpoint
+* Login endpoint
+
+---
+
+# Rularea testelor
+
+Testele sunt gestionate cu Maven și pot fi rulate:
+
+* direct din IntelliJ IDEA
+* din terminal
+
+## Rulare din terminal
+
+```bash
+mvn test
+```
+
+## Rulare din IntelliJ IDEA
+
 1. Click dreapta pe clasa de test
-2. Selecteaza  - Run “nume_test”
-Testele se pot rula si printr-un singur click dreapta pe folderul care le contine si selectand optiunea "Run Tests".
-Rezultatele sunt afisate cu statusul aferent (passed/failed) in consola.
+2. Selectează:
 
+```text
+Run "nume_test"
+```
 
+Testele pot fi rulate și prin click dreapta pe folderul care le conține și selectarea opțiunii:
 
-Rapoarte Allure
-Framework-ul include integrarea cu Allure Reports pentru generarea unor rapoarte ale executiei testelor automate.
+```text
+Run Tests
+```
 
-Allure a fost integrat în proiect folosind:
-   • Dependentele Allure din pom.xml
-   • Fisierul de configurare allure.properties
-   • Anotari pentru colectarea rezultatelor testelor
+Rezultatele sunt afișate în consolă cu statusul aferent:
 
-Rapoartele Allure includ informatii despre numarul de teste executate, statusul lor - passed/failed/skipped, timpul de executie, grafice si statistici.
-Rapoartele se genereaza automat dupa rularea testelor in folderul allure-results, iar generarea in format HTML se poate face prin introducerea in consola a comenzii allure serve allure-results.
+* passed
+* failed
 
+---
 
+# Rapoarte Allure
 
+Framework-ul include integrarea cu **Allure Reports** pentru generarea rapoartelor execuției testelor automate.
 
-Dependinte Folosite
-Principalele dependințe utilizate în proiect:
+## Integrarea Allure
 
-    <dependencies>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.41.0</version>
-            <scope>compile</scope>
-        </dependency>
+Allure a fost integrat folosind:
 
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>RELEASE</version>
-            <scope>test</scope>
-        </dependency>
+* dependențele Allure din `pom.xml`
+* fișierul `allure.properties`
+* anotări pentru colectarea rezultatelor testelor
 
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <version>RELEASE</version>
-            <scope>test</scope>
-        </dependency>
+## Informații disponibile în rapoarte
 
-           <dependency>
-            <groupId>org.aspectj</groupId>
-            <artifactId>aspectjweaver</artifactId>
-            <version>1.9.24</version>
-        </dependency>
+Rapoartele Allure includ:
 
-        <dependency>
-            <groupId>io.rest-assured</groupId>
-            <artifactId>rest-assured</artifactId>
-            <version>6.0.0</version>
-            <scope>test</scope>
-        </dependency>
+* numărul de teste executate
+* statusul testelor:
 
-          <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-testng</artifactId>
-            <version>2.29.0</version>
-        </dependency>
-    </dependencies>
+  * passed
+  * failed
+  * skipped
+* timpul de execuție
+* grafice și statistici
 
+Rapoartele sunt generate automat după rularea testelor în folderul:
 
- 
+```text
+allure-results
+```
 
+Generarea raportului HTML se face prin comanda:
 
+```bash
+allure serve allure-results
+```
 
+---
 
+# Dependențe utilizate
+
+```xml
+<dependencies>
+
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.41.0</version>
+        <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>RELEASE</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>RELEASE</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>org.aspectj</groupId>
+        <artifactId>aspectjweaver</artifactId>
+        <version>1.9.24</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured</artifactId>
+        <version>6.0.0</version>
+        <scope>test</scope>
+    </dependency>
+
+    <dependency>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-testng</artifactId>
+        <version>2.29.0</version>
+    </dependency>
+
+</dependencies>
+```
